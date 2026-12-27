@@ -12,8 +12,12 @@ To-Do List
 
 Структура проекта
 
-Show Code
-Download diagram SVG
+• index.html — главная страница со списком задач
+• settings.html — настройки профиля и резервное копирование
+• css/reset.css — сброс стандартных стилей
+• css/style.css — стили интерфейса и темной темы
+• js/app.js — логика задач, профиля и работы с JSON
+• assets/icons/ — SVG-иконки интерфейса
 
 Запуск
 
