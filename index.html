@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Tasks — To-Do List</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Боковое меню -->
+    <aside class="sidebar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Свернуть меню">
+        <img src="assets/icons/menu.svg" alt="Меню" class="icon">
+      </button>
+
+      <!-- Профиль -->
+      <div class="profile">
+        <img src="assets/avatar.png" alt="Аватар" class="avatar" id="user-avatar" onerror="this.style.visibility='hidden'">
+        <h2 class="user-name" id="user-name">User-0</h2>
+        <p class="user-email" id="user-email">example@gmail.com</p>
+      </div>
+
+      <!-- Навигация -->
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">
+          <img src="assets/icons/tasks.svg" alt="" class="icon">
+          <span>My Tasks</span>
+        </a>
+        <a href="settings.html" class="nav-link">
+          <img src="assets/icons/settings.svg" alt="" class="icon">
+          <span>Settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Основная область -->
+    <main class="main-content">
+      <!-- Верхняя панель -->
+      <header class="top-bar">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тему">
+          <img src="assets/icons/moon.svg" alt="Тема" class="icon" id="theme-icon">
+        </button>
+      </header>
+
+      <!-- Контейнер задач -->
+      <section class="todo-container">
+        <h1 class="page-title">My Tasks</h1>
+
+        <!-- Добавление задачи -->
+        <form class="add-form" id="add-form">
+          <input type="text" id="task-input" placeholder="Type your task here.." required>
+          <button type="submit" class="btn-add">+ Add</button>
+        </form>
+
+        <!-- Фильтры и счетчик -->
+        <div class="controls">
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <span>|</span>
+            <button class="filter-btn" data-filter="active">Active</button>
+            <span>|</span>
+            <button class="filter-btn" data-filter="completed">Completed</button>
+          </div>
+          <span class="tasks-counter" id="tasks-counter">0 tasks left</span>
+        </div>
+
+        <!-- Список задач -->
+        <ul class="task-list" id="task-list"></ul>
+      </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="edit-modal">
+      <div class="modal">
+        <h3 class="modal-title">Edit Task</h3>
+        <form id="edit-form">
+          <input type="text" id="edit-input" class="modal-input" required>
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" id="cancel-edit">Cancel</button>
+            <button type="submit" class="btn-save">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
